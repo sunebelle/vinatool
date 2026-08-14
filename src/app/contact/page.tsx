@@ -58,19 +58,38 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 flex flex-col">
-      {/* Title block */}
-      <div className="mb-10 text-center max-w-2xl mx-auto">
-        <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
-          Liên Hệ Với VinaTool
-        </h1>
-        <div className="h-1 w-16 bg-accent mx-auto mt-3 mb-4 rounded-full"></div>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          Mọi thắc mắc về đơn hàng, thông tin kỹ thuật máy móc, hợp tác đại lý dự án xin vui lòng liên hệ với VinaTool qua biểu mẫu dưới đây hoặc các đường dây nóng.
-        </p>
-      </div>
+    <div className="w-full flex-1 flex flex-col bg-background pb-16">
+      {/* Contact Hero Banner */}
+      <section className="relative w-full py-16 md:py-24 overflow-hidden bg-slate-950 text-white border-b border-slate-800 text-center">
+        {/* Background Image with opacity */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200"
+            alt="VinaTool customer service office"
+            className="w-full h-full object-cover opacity-25"
+          />
+          {/* Gradient Overlay for legibility */}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/85 to-slate-950" />
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
+        {/* Content */}
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
+          <span className="text-accent text-xs font-black tracking-widest uppercase">
+            Hỗ Trợ & Liên Hệ
+          </span>
+          <h1 className="text-3xl md:text-5xl font-black mt-2 mb-4 leading-tight text-white">
+            Liên Hệ Với VinaTool
+          </h1>
+          <div className="h-1 w-16 bg-accent mx-auto mb-6 rounded-full"></div>
+          <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
+            Mọi thắc mắc về đơn hàng, thông tin kỹ thuật máy móc, hợp tác đại lý dự án xin vui lòng liên hệ với VinaTool qua biểu mẫu dưới đây hoặc các đường dây nóng.
+          </p>
+        </div>
+      </section>
+
+      {/* Main Form Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full flex-1 flex flex-col">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
         {/* Left Column: Direct info and embedded map */}
         <div className="flex flex-col gap-6">
           <div className="bg-card border border-border rounded-2xl p-6 shadow-xs flex flex-col gap-4">
@@ -199,6 +218,7 @@ export default function ContactPage() {
             </Button>
           </form>
         </div>
+      </div>
       </div>
     </div>
   );

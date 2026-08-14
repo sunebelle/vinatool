@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Search,
   ShoppingCart,
@@ -23,11 +23,20 @@ import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { CATEGORIES, searchProducts, Product } from "@/data/products";
 import { COMPANY_INFO } from "@/data/config";
+import Logo from "@/components/common/Logo";
 
 export default function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const { cartCount, cartTotal } = useCart();
+
+  const isActive = (path: string) => {
+    if (path === "/") {
+      return pathname === "/";
+    }
+    return pathname.startsWith(path);
+  };
   const { user, logout } = useAuth();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -96,7 +105,7 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-primary-foreground/90 font-medium">
-              Slogan: <span className="text-accent italic font-semibold">{COMPANY_INFO.slogan}</span>
+              Vinatool: <span className="text-accent italic font-semibold">{COMPANY_INFO.slogan}</span>
             </span>
           </div>
         </div>
@@ -116,17 +125,7 @@ export default function Header() {
 
           {/* Logo Brand */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <svg
-              className="h-8 w-8 text-accent shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-            </svg>
+            <Logo className="h-9 w-9" />
             <div className="flex flex-col">
               <span className="text-2xl font-black tracking-tight text-primary dark:text-foreground">
                 VINA<span className="text-accent">TOOL</span>
@@ -308,7 +307,7 @@ export default function Header() {
                     className="flex items-start gap-3 p-3 rounded-lg hover:bg-muted border border-transparent hover:border-border/50 transition-all"
                   >
                     <div className="h-10 w-10 shrink-0 bg-primary/5 text-primary rounded-lg flex items-center justify-center font-bold">
-                      {cat.name.substring(0, 2)}
+                      {cat.shortCut}
                     </div>
                     <div>
                       <h5 className="font-bold text-sm text-foreground mb-0.5">{cat.name}</h5>
@@ -325,22 +324,64 @@ export default function Header() {
 
             {/* Static pages link */}
             <div className="flex gap-6 pl-6 py-3">
-              <Link href="/" className="text-foreground/80 hover:text-primary transition-colors">
+              <Link
+                href="/"
+                className={`${
+                  isActive("/")
+                    ? "text-accent font-bold"
+                    : "text-foreground/80 hover:text-primary"
+                } transition-colors`}
+              >
                 Trang chủ
               </Link>
-              <Link href="/about" className="text-foreground/80 hover:text-primary transition-colors">
+              <Link
+                href="/about"
+                className={`${
+                  isActive("/about")
+                    ? "text-accent font-bold"
+                    : "text-foreground/80 hover:text-primary"
+                } transition-colors`}
+              >
                 Giới thiệu
               </Link>
-              <Link href="/products" className="text-foreground/80 hover:text-primary transition-colors">
+              <Link
+                href="/products"
+                className={`${
+                  isActive("/products")
+                    ? "text-accent font-bold"
+                    : "text-foreground/80 hover:text-primary"
+                } transition-colors`}
+              >
                 Sản phẩm
               </Link>
-              <Link href="/news" className="text-foreground/80 hover:text-primary transition-colors">
+              <Link
+                href="/news"
+                className={`${
+                  isActive("/news")
+                    ? "text-accent font-bold"
+                    : "text-foreground/80 hover:text-primary"
+                } transition-colors`}
+              >
                 Tin tức & Hướng dẫn
               </Link>
-              <Link href="/support" className="text-foreground/80 hover:text-primary transition-colors">
+              <Link
+                href="/support"
+                className={`${
+                  isActive("/support")
+                    ? "text-accent font-bold"
+                    : "text-foreground/80 hover:text-primary"
+                } transition-colors`}
+              >
                 Hỗ trợ kỹ thuật
               </Link>
-              <Link href="/contact" className="text-foreground/80 hover:text-primary transition-colors">
+              <Link
+                href="/contact"
+                className={`${
+                  isActive("/contact")
+                    ? "text-accent font-bold"
+                    : "text-foreground/80 hover:text-primary"
+                } transition-colors`}
+              >
                 Liên hệ
               </Link>
             </div>
@@ -384,13 +425,25 @@ export default function Header() {
 
             {/* Mobile nav links */}
             <div className="flex flex-col gap-4 text-base font-bold text-foreground">
-              <Link href="/" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`${isActive("/") ? "text-accent font-bold" : "text-foreground/80 hover:text-primary"}`}
+              >
                 Trang chủ
               </Link>
-              <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`${isActive("/about") ? "text-accent font-bold" : "text-foreground/80 hover:text-primary"}`}
+              >
                 Giới thiệu
               </Link>
-              <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">
+              <Link
+                href="/products"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`${isActive("/products") ? "text-accent font-bold" : "text-foreground/80 hover:text-primary"}`}
+              >
                 Sản phẩm
               </Link>
               <div className="border-t border-border my-2"></div>
@@ -408,13 +461,25 @@ export default function Header() {
                 ))}
               </div>
               <div className="border-t border-border my-2"></div>
-              <Link href="/news" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">
+              <Link
+                href="/news"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`${isActive("/news") ? "text-accent font-bold" : "text-foreground/80 hover:text-primary"}`}
+              >
                 Tin tức & Hướng dẫn
               </Link>
-              <Link href="/support" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">
+              <Link
+                href="/support"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`${isActive("/support") ? "text-accent font-bold" : "text-foreground/80 hover:text-primary"}`}
+              >
                 Hỗ trợ kĩ thuật
               </Link>
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`${isActive("/contact") ? "text-accent font-bold" : "text-foreground/80 hover:text-primary"}`}
+              >
                 Liên hệ
               </Link>
             </div>

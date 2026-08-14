@@ -78,7 +78,7 @@ function SupportContent() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 flex flex-col">
       {/* Title */}
       <div className="mb-10 text-center max-w-2xl mx-auto">
-        <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+        <h1 className="text-2xl md:text-3xl font-bold text-title-blue tracking-tight">
           Hỗ Trợ Khách Hàng & Dịch Vụ
         </h1>
         <div className="h-1 w-16 bg-accent mx-auto mt-3 mb-4 rounded-full"></div>

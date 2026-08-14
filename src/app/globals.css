@@ -17,6 +17,8 @@
   /* Muted Slate Gray background, Navy text */
   --secondary: #e2e8f0;
   --secondary-foreground: #183c80;
+  /* --blue: #304985; */
+  --blue: #364d85;
 
   /* Bright Accent Orange */
   --accent: #f37435;
@@ -88,6 +90,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-title-blue: var(--blue);
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -100,4 +104,34 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-1rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

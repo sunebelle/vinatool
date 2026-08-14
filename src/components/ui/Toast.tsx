@@ -38,18 +38,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast, dismiss, toasts }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none">
+      <div className="fixed top-8 right-6 z-55 flex flex-col gap-2 max-w-sm w-11/12 sm:w-full pointer-events-none">
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-lg transition-all duration-300 animate-slide-in bg-card text-foreground ${
+            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl border-l-4 shadow-xl border-y border-r transition-all duration-300 animate-slide-in-right bg-white dark:bg-slate-900 text-foreground ${
               t.variant === "success"
-                ? "border-green-500/20 bg-green-500/5"
+              ? "border-l-green-500 border-y-green-500/10 border-r-green-500/10"
                 : t.variant === "destructive"
-                ? "border-red-500/20 bg-red-500/5"
+                ? "border-l-red-500 border-y-red-500/10 border-r-red-500/10"
                 : t.variant === "warning"
-                ? "border-yellow-500/20 bg-yellow-500/5"
-                : "border-border"
+                  ? "border-l-yellow-500 border-y-yellow-500/10 border-r-yellow-500/10"
+                  : "border-l-primary border-y-border border-r-border"
             }`}
           >
             <div className="mt-0.5 shrink-0">

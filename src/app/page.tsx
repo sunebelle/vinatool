@@ -82,7 +82,7 @@ export default function Home() {
 
   return (
     <div className="flex-1 w-full bg-background flex flex-col pb-16">
-      
+
       {/* 1. Dynamic Hero Banner Carousel */}
       <section className="relative w-full aspect-[21/9] md:aspect-[25/8] overflow-hidden bg-slate-950">
         {activeBanners.length > 0 && (
@@ -90,9 +90,8 @@ export default function Home() {
             {activeBanners.map((banner, index) => (
               <div
                 key={banner.id}
-                className={`absolute inset-0 transition-opacity duration-1000 ${
-                  index === activeBanner ? "opacity-100 z-10" : "opacity-0 z-0"
-                }`}
+                className={`absolute inset-0 transition-opacity duration-1000 ${index === activeBanner ? "opacity-100 z-10" : "opacity-0 z-0"
+                  }`}
               >
                 <img
                   src={banner.imageUrl}
@@ -139,9 +138,8 @@ export default function Home() {
                 <button
                   key={index}
                   onClick={() => setActiveBanner(index)}
-                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                    index === activeBanner ? "w-8 bg-accent" : "w-2.5 bg-white/40"
-                  }`}
+                  className={`h-2.5 rounded-full transition-all cursor-pointer ${index === activeBanner ? "w-8 bg-accent" : "w-2.5 bg-white/40"
+                    }`}
                 />
               ))}
             </div>
@@ -194,7 +192,7 @@ export default function Home() {
       {/* 3. Product Categories Section */}
       <section className="max-w-7xl mx-auto px-4 py-16 w-full">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
+          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-title-blue">
             Danh Mục Thiết Bị
           </h2>
           <div className="h-1 w-16 bg-accent mx-auto mt-3 mb-4 rounded-full"></div>
@@ -216,8 +214,8 @@ export default function Home() {
                   alt={cat.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 bg-primary/95 text-primary-foreground h-9 w-9 rounded-xl flex items-center justify-center font-bold shadow-md">
-                  {cat.name.substring(0, 2)}
+                <div className="absolute top-3 left-3 bg-primary/95 text-primary-foreground h-9 w-9 rounded-xl flex items-center justify-center font-bold shadow-md text-[10px] uppercase tracking-wider">
+                  {cat.shortCut}
                 </div>
               </div>
               <div className="p-4 flex-1 flex flex-col justify-between">
@@ -244,38 +242,35 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
               <span className="text-accent text-xs font-black tracking-widest uppercase">Gợi Ý Mua Sắm</span>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mt-1">Sản Phẩm Nổi Bật</h2>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-title-blue mt-1">Sản Phẩm Nổi Bật</h2>
             </div>
-            
+
             {/* Tab controls */}
             <div className="flex bg-card border border-border rounded-xl p-1 w-fit shadow-xs">
               <button
                 onClick={() => setSelectedProductTab("featured")}
-                className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer transition-all ${
-                  selectedProductTab === "featured"
-                    ? "bg-primary text-primary-foreground shadow"
-                    : "text-foreground/75 hover:bg-muted"
-                }`}
+                className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer transition-all ${selectedProductTab === "featured"
+                  ? "bg-primary text-primary-foreground shadow"
+                  : "text-foreground/75 hover:bg-muted"
+                  }`}
               >
                 Tin Dùng
               </button>
               <button
                 onClick={() => setSelectedProductTab("bestseller")}
-                className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer transition-all ${
-                  selectedProductTab === "bestseller"
-                    ? "bg-primary text-primary-foreground shadow"
-                    : "text-foreground/75 hover:bg-muted"
-                }`}
+                className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer transition-all ${selectedProductTab === "bestseller"
+                  ? "bg-primary text-primary-foreground shadow"
+                  : "text-foreground/75 hover:bg-muted"
+                  }`}
               >
                 Bán Chạy
               </button>
               <button
                 onClick={() => setSelectedProductTab("new")}
-                className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer transition-all ${
-                  selectedProductTab === "new"
-                    ? "bg-primary text-primary-foreground shadow"
-                    : "text-foreground/75 hover:bg-muted"
-                }`}
+                className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer transition-all ${selectedProductTab === "new"
+                  ? "bg-primary text-primary-foreground shadow"
+                  : "text-foreground/75 hover:bg-muted"
+                  }`}
               >
                 Sản Phẩm Mới
               </button>
@@ -366,7 +361,7 @@ export default function Home() {
         <div className="flex items-end justify-between mb-10">
           <div>
             <span className="text-accent text-xs font-black tracking-widest uppercase">Chia Sẻ Kinh Nghiệm</span>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mt-1">Tin Tức & Hướng Dẫn Kỹ Thuật</h2>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-title-blue mt-1">Tin Tức & Hướng Dẫn Kỹ Thuật</h2>
           </div>
           <Link
             href="/news"
@@ -401,7 +396,7 @@ export default function Home() {
                     {art.summary}
                   </p>
                 </div>
-                
+
                 <Link
                   href={`/news/${art.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs text-accent font-extrabold hover:underline"
@@ -440,7 +435,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-slate-850 border border-slate-800 rounded-2xl p-8 relative">
             <span className="text-5xl text-accent/20 absolute -top-2 left-6 font-serif">“</span>
             <div className="relative flex flex-col gap-4">

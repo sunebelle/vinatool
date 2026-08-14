@@ -1,5 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Giới Thiệu | VinaTool - Hơn 10 Năm Đồng Hành Cùng Thợ Việt",
+  description: "Tìm hiểu lịch sử phát triển, sứ mệnh cung cấp thiết bị cầm tay, máy khoan pin, dụng cụ đo chính hãng Makita, Bosch, DeWalt uy tín hàng đầu tại Việt Nam.",
+};
+
 import { ShieldCheck, Award, Users, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -48,7 +55,7 @@ export default function AboutPage() {
           
           {/* Left: Text and Slogan */}
           <div className="flex flex-col gap-5 text-sm text-foreground/80 leading-relaxed">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight leading-snug">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-title-blue tracking-tight leading-snug">
               Lịch Sử Phát Triển Và Sứ Mệnh Của Chúng Tôi
             </h2>
             <div className="h-1 w-12 bg-accent rounded-full mb-2"></div>
@@ -86,7 +93,7 @@ export default function AboutPage() {
       <section className="bg-muted/30 py-16 border-y border-border">
         <div className="max-w-7xl mx-auto px-4 w-full">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-title-blue tracking-tight">
               Giá Trị Cốt Lõi
             </h2>
             <p className="text-xs text-muted-foreground mt-2">
@@ -114,7 +121,7 @@ export default function AboutPage() {
 
       {/* Authorized Partners display */}
       <section className="max-w-7xl mx-auto px-4 py-16 w-full text-center">
-        <h2 className="text-xl md:text-2xl font-extrabold text-foreground tracking-tight mb-2">
+        <h2 className="text-xl md:text-2xl font-extrabold text-title-blue tracking-tight mb-2">
           Đối Tác Ủy Quyền Chính Thức
         </h2>
         <p className="text-xs text-muted-foreground mb-8">

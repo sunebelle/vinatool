@@ -88,7 +88,7 @@ Trong thi công và cơ khí, các dòng máy dùng điện công suất lớn l
     slug: "cong-nghe-do-luong-hien-dai-trong-xay-dung",
     title: "Ứng Dụng Công Nghệ Máy Dò Và Cân Bằng Laser Trong Xây Dựng Hiện Đại",
     summary: "Tại sao các dòng máy cân bằng laser tia xanh và máy dò tường âm bê tông lại trở thành vật bất ly thân của các đội thợ hoàn thiện chuyên nghiệp?",
-    image: "https://images.unsplash.com/photo-1534224039826-c7a0dea0e66a?auto=format&fit=crop&q=80&w=600",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600",
     date: "05/08/2026",
     author: "KTS Hoàng Quốc Huy",
     category: "review",

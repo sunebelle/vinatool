@@ -25,6 +25,7 @@ function ProductsContent() {
   const [priceMax, setPriceMax] = useState<string>("");
   const [minRating, setMinRating] = useState<number>(0);
   const [sortBy, setSortBy] = useState<string>("default");
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Sync state from query parameters
   useEffect(() => {
@@ -162,7 +163,7 @@ function ProductsContent() {
       {/* Title */}
       <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-title-blue tracking-tight">
             Danh Sách Thiết Bị & Dụng Cụ
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
@@ -170,27 +171,38 @@ function ProductsContent() {
           </p>
         </div>
 
-        {/* Search bar inside list page */}
-        <form onSubmit={handleSearchSubmit} className="relative w-full md:max-w-sm">
-          <input
-            type="text"
-            placeholder="Tìm kiếm trong danh mục này..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-card text-foreground border border-border focus:border-primary/50 rounded-lg py-2.5 pl-4 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-          />
+        <div className="flex items-center gap-2 w-full md:max-w-md">
+          {/* Search bar inside list page */}
+          <form onSubmit={handleSearchSubmit} className="relative flex-1">
+            <input
+              type="text"
+              placeholder="Tìm kiếm trong danh mục này..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-card text-foreground border border-border focus:border-primary/50 rounded-lg py-2.5 pl-4 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            />
+            <button
+              type="submit"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary cursor-pointer"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+          </form>
+
+          {/* Mobile Filter Toggle */}
           <button
-            type="submit"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary cursor-pointer"
+            onClick={() => setShowMobileFilters(!showMobileFilters)}
+            className="lg:hidden p-2.5 bg-card border border-border rounded-lg text-foreground hover:bg-muted cursor-pointer flex items-center gap-1.5 text-sm font-semibold shrink-0"
           >
-            <Search className="h-4 w-4" />
+            <SlidersHorizontal className="h-4 w-4 text-accent" />
+            <span>Bộ lọc</span>
           </button>
-        </form>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Filters Sidebar */}
-        <aside className="lg:col-span-1 flex flex-col gap-6">
+        <aside className={`lg:col-span-1 flex flex-col gap-6 ${showMobileFilters ? "flex" : "hidden lg:flex"}`}>
           {/* Categories Card */}
           <div className="bg-card border border-border rounded-2xl p-5 shadow-xs">
             <h3 className="font-extrabold text-base text-foreground mb-4 flex items-center gap-2">

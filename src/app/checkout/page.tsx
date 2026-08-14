@@ -128,7 +128,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 flex flex-col">
-      <h1 className="text-2xl md:text-3xl font-extrabold text-foreground mb-8 tracking-tight">
+      <h1 className="text-2xl md:text-3xl font-extrabold text-title-blue mb-8 tracking-tight">
         Thông Tin Thanh Toán & Giao Hàng
       </h1>
 
